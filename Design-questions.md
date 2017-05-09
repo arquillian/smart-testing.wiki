@@ -7,3 +7,7 @@
 
 ## Implementation/Design questions
   * how to manage an intersection of two strategies - eg. changed, failed - When changed are first, then the intersection is contained by the first strategy, but shouldn't be the second strategy applied inside of the set of changed ones? Example, we have tests [A B C D E F] where [B C E] are changed and [E F] are failed; applying the first strategy (changed) the order would be [B C E A D F], then what to do with the second strategy? F could be moved, but what should we do with E? I would separate the set retrieved from the first strategy to two sets [B C E] [A D F] and the second strategy apply in both sets => [E B C] [F A D]
+
+## Running Tests questions
+
+  * Currently Test smart just runs tests that it thinks it is best to run 8new tests, failed, affected, ...) but not all of them. So instead of ordering tests, it is executing the tests it thinks they are important and discard the rest of them.So should we add a configuration property that allows user to configure smart testing as ordering way or as _find best tests_ way?
