@@ -11,3 +11,6 @@
 
 ## Running Tests questions
   * Currently Test smart just runs tests that it thinks it is best to run 8new tests, failed, affected, ...) but not all of them. So instead of ordering tests, it is executing the tests it thinks they are important and discard the rest of them.So should we add a configuration property that allows user to configure smart testing as ordering way or as _find best tests_ way?
+
+## Hub
+  * One of the ways to know which tests to run and in which order is by inspecting previous test runs. We need some kind of hub/server accessible by tool so it can retrieve and insert this information. Probably we will need to create some hooks for local runs (fir demos) and integrating with Jenkins system as well.
