@@ -27,8 +27,7 @@ We are using `arquillian-core` project (squashed repo) for running those tests. 
 
 ## Design idea
 
-Prior to this solution, our `ftests` were simple projects on which we were applying changes and demo the capabilities mostly in the manual fashion. The main goal for **Test Bed** module is to automate this process and simplify functional testing of our test optimization tool by providing a programmatic way for these activities.
-
+The main goal of **Test Bed** module is to automate this process and simplify functional testing of our test optimization tool by providing a programmatic way for these activities.
 
 ### Key principles
 
