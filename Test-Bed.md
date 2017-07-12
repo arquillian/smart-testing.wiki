@@ -108,6 +108,34 @@ for example:
 smart-testing-dogfood-repo_HistoricalChangesAffectedTestsSelectionExecutionFunctionalTest_should_only_execute_tests_related_to_multiple_commits_in_business_logic_when_affected_is_enabled/
 ```
 
-### Missing features
 
-This is not a final solution yet, we have several things to address to improve the overall experience. I believe it's a good start though and we will improve on the way. I will create follow-up tasks and update this description.
+### Troubleshooting tests
+
+You can execute embedded build in Test Bed in the debug mode. This gives better analysis of the build execution, as it lets us connect to the build execution to analyze behaviour of our extension in the runtime by debugging both Maven execution as well as Surefire Provider.
+
+### Features
+
+You can use project configuration DSL for enabling debug mode directly in the test code:
+
+```java
+final List<TestResult> actualTestResults = project
+    .buildOptions()
+        .withRemoteDebugging()
+        .withRemoteSurefireDebugging()
+        .withDebugOutput()
+        .configure()
+    .build();
+```
+
+Setting up any of the debugging modes would set an agent in suspend mode for both Maven and Surefire execution, thus giving you time to attach debuggers to both.
+
+Alternatively, this can be also achieved through system properties which you can set as part of your "Run Configuration" in the IDE or build command. Following system properties are available:
+
+  * `test.bed.mvn.remote.debug` - enables remote debugging of the embedded maven build with `suspend` set to `y` (so the build will wait until we attach remote debugger to the port) and port `8000` to listen.
+  * `test.bed.mvn.remote.debug.suspend` - `true` or `false` (both for maven and surefire)
+  * `test.bed.mvn.remote.debug.port` - valid port used for remote debugging of maven execution
+  * `test.bed.mvn.surefire.remote.debug` - enables [remote debugging for surefire](http://maven.apache.org/surefire/maven-surefire-plugin/examples/debugging.html) 
+  * `test.bed.mvn.surefire.remote.debug.port` - valid port used for remoting debugging of surefire execution
+  * `test.bed.mvn.debug.output` - `true` or `false` - sets `-X` flag for embedded maven build for more details build log.
+
+**NOTE**: if both system property and the programmatic option is used system property takes precedence.
