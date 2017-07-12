@@ -3,7 +3,7 @@ Test Bed brings convenient way of writing functional tests for our smart testing
 ```java
 @Test
 public void should_execute_all_new_tests_and_related_to_production_code_changes() {
-   // given
+    // given
     project.configureSmartTesting()
             .executionOrder(NEW, AFFECTED)
             .inMode(SELECTING)
