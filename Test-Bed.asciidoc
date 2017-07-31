@@ -173,6 +173,18 @@ for example:
 smart-testing-dogfood-repo_HistoricalChangesAffectedTestsSelectionExecutionFunctionalTest_should_only_execute_tests_related_to_multiple_commits_in_business_logic_when_affected_is_enabled/
 ----
 
+[[project-persistent]]
+Project Persistent
+++++++++++++++++++
+You can check "project under test" for failed tests in "target/projects" with name followed by naming convention:
+
+[source,java]
+----
+getClass().getSimpleName() + "_" + name.getMethodName()
+----
+
+You can persist project for each test by setting system property `test.bed.project.persist` to `true` irrespective of test result.
+
 [[troubleshooting-tests]]
 Troubleshooting tests
 ^^^^^^^^^^^^^^^^^^^^^
